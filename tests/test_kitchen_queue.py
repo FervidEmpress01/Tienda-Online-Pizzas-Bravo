@@ -66,3 +66,37 @@ def test_no_duplica_pedido_ya_en_cola(queue, alerts):
     queue.receive(make_order("P-1"))
     assert len(queue.get_pending()) == 1
     assert alerts.alert_new_order.call_count == 1
+
+# ---------- CA3 ----------
+@pytest.fixture
+def queue_with_order(queue):
+    queue.receive(make_order("P-1"))
+    return queue
+
+
+def test_marcar_listo_cambia_estado(queue_with_order):
+    ready = queue_with_order.mark_as_ready("P-1")
+    assert ready.status == OrderStatus.LISTO
+
+
+def test_marcar_listo_lo_retira_de_pendientes(queue_with_order):
+    queue_with_order.mark_as_ready("P-1")
+    assert queue_with_order.get_pending() == []
+
+
+def test_notifica_a_despacho(queue_with_order, dispatch):
+    queue_with_order.mark_as_ready("P-1")
+    dispatch.notify_order_ready.assert_called_once_with("P-1")
+
+
+def test_error_si_pedido_no_existe_y_no_notifica(queue, dispatch):
+    with pytest.raises(OrderNotFoundError, match="NOPE"):
+        queue.mark_as_ready("NOPE")
+    dispatch.notify_order_ready.assert_not_called()
+
+
+def test_doble_clic_no_notifica_dos_veces(queue_with_order, dispatch):
+    queue_with_order.mark_as_ready("P-1")
+    with pytest.raises(OrderNotFoundError):
+        queue_with_order.mark_as_ready("P-1")
+    assert dispatch.notify_order_ready.call_count == 1
