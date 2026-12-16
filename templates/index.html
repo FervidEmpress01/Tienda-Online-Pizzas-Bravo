@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arma tu Pizza · Tienda Online de Pizzas (HU-01)</title>
+  <title>Arma tu Pizza · Tienda Online de Pizzas</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container hero-content">
       <div>
-        <span class="badge">HU-01 · Personalización de Pizza</span>
+        <span class="badge">Pizzería Online · Personaliza tu pedido</span>
         <h1>Arma tu Pizza a tu Gusto</h1>
         <p class="subtitle">
           Elige el tamaño, el tipo de masa y tus ingredientes adicionales favoritos.
           Visualiza el precio total en tiempo real antes de añadir al carrito.
         </p>
-      </div>
-      <div class="tdd-pill" title="Fase actual de desarrollo TDD">
-        <span class="dot-red"></span>
-        TDD · Fase RED
       </div>
     </div>
   </header>
@@ -49,7 +45,7 @@
           </div>
           {% else %}
           <div class="empty-state" id="grupo-tamanos">
-            Catálogo de tamaños pendiente de implementación (TDD RED).
+            No hay tamaños disponibles en este momento.
           </div>
           {% endif %}
         </article>
@@ -78,7 +74,7 @@
           </div>
           {% else %}
           <div class="empty-state" id="grupo-masas">
-            Catálogo de masas pendiente de implementación (TDD RED).
+            No hay tipos de masa disponibles en este momento.
           </div>
           {% endif %}
         </article>
@@ -105,7 +101,7 @@
           </div>
           {% else %}
           <div class="empty-state" id="grupo-ingredientes">
-            Catálogo de ingredientes extra pendiente de implementación (TDD RED).
+            No hay ingredientes adicionales disponibles en este momento.
           </div>
           {% endif %}
         </article>

@@ -1,5 +1,5 @@
 /**
- * Lógica de interfaz para HU-01: Personalización y armado de pizza.
+ * Lógica de interfaz para la personalización y armado de pizza.
  * Conecta la vista HTML con los endpoints del backend en Python:
  * - POST /api/calcular-precio (actualización en tiempo real)
  * - POST /api/carrito (validación y agregado al carrito)
