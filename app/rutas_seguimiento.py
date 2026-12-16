@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify, render_template, request
 
+from .configuracion import SEGUNDOS_RECARGA
 from .modelos import EstadoPedido
 from .seguimiento import PedidoNoEncontrado, ServicioSeguimiento, TransicionInvalida
 
@@ -12,11 +13,6 @@ bp = Blueprint("seguimiento", __name__)
 
 def _servicio() -> ServicioSeguimiento:
     return ServicioSeguimiento(current_app.config["REPOSITORIO"])
-
-
-# CA2: cada cuantos segundos se recarga sola la pagina del cliente.
-# El criterio pide que el cambio se vea en menos de 10 segundos.
-SEGUNDOS_RECARGA = 5
 
 
 @bp.get("/pedido/<pedido_id>")

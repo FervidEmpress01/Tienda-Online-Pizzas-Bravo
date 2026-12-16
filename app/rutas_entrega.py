@@ -12,6 +12,7 @@ from flask import (
     url_for,
 )
 
+from .configuracion import REPARTIDOR_POR_DEFECTO, SEGUNDOS_RECARGA
 from .entrega import PedidoNoDisponible, ServicioEntrega
 from .seguimiento import PedidoNoEncontrado
 
@@ -23,13 +24,6 @@ bp = Blueprint("entrega", __name__)
 
 def _servicio() -> ServicioEntrega:
     return ServicioEntrega(current_app.config["REPOSITORIO"])
-
-
-# Cada cuantos segundos se recarga sola la pantalla del repartidor.
-SEGUNDOS_RECARGA = 5
-
-# Repartidor por defecto, para poder abrir la pantalla sin escribir nada.
-REPARTIDOR_POR_DEFECTO = "REP-01"
 
 
 @bp.get("/repartidor")
