@@ -19,9 +19,11 @@ def crear_app(config: dict | None = None) -> Flask:
 
         app.config["REPOSITORIO"] = sembrar(RepositorioPedidos())
 
+    from .rutas_entrega import bp as bp_entrega
     from .rutas_seguimiento import bp as bp_seguimiento
 
     app.register_blueprint(bp_seguimiento)
+    app.register_blueprint(bp_entrega)
 
     @app.get("/")
     def inicio():

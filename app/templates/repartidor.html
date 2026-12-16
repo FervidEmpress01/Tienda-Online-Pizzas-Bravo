@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block titulo %}Despacho · Repartidor{% endblock %}
+{% block modulo %}HU-04 · Asignacion y ruta de entrega{% endblock %}
+
+{# La pagina se recarga sola para ver los pedidos nuevos que marca cocina. #}
+{% block recarga %}<meta http-equiv="refresh" content="{{ segundos_recarga }}">{% endblock %}
+
+
+{# Una sola plantilla de tarjeta para los dos listados. #}
+{% macro tarjeta(p, accion, texto_boton) %}
+<div class="caja">
+  <strong>{{ p.pedido_id }} · {{ p.cliente }}</strong>
+  <p class="gris chico">{{ p.descripcion }}</p>
+
+  <table class="datos">
+    <tr><th>Direccion</th><td>{{ p.direccion }}</td></tr>
+    <tr><th>Telefono</th><td>{{ p.telefono }}</td></tr>
+    <tr><th>Pago</th>
+        <td>{% if p.cobrar_en_efectivo %}Contra entrega{% else %}Pagado en linea{% endif %}</td></tr>
+  </table>
+
+  {# CA3: monto a cobrar en negrita y cambio requerido #}
+  {% if p.cobrar_en_efectivo %}
+    <p class="cobro">
+      Cobrar en efectivo: <strong>${{ "%.2f"|format(p.monto_a_cobrar) }}</strong>
+      {% if p.cambio is not none %}
+        · paga con ${{ "%.2f"|format(p.paga_con) }},
+        cambio <strong>${{ "%.2f"|format(p.cambio) }}</strong>
+      {% else %}
+        <span class="gris">(el cliente no indico con cuanto paga)</span>
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {# CA2: boton de mapa y contacto del cliente #}
+  <p class="acciones">
+    <a href="{{ p.enlace_mapa }}" target="_blank" rel="noopener">Abrir en mapa</a>
+    <a href="{{ p.enlace_waze }}" target="_blank" rel="noopener">Waze</a>
+    <a href="{{ p.enlace_telefono }}">Llamar {{ p.telefono }}</a>
+
+    <form class="enlinea" method="post"
+          action="{{ url_for('entrega.accion_' ~ accion, pedido_id=p.pedido_id) }}">
+      <input type="hidden" name="repartidor_id" value="{{ repartidor_id }}">
+      <button type="submit">{{ texto_boton }}</button>
+    </form>
+  </p>
+</div>
+{% endmacro %}
+
+
+{% block contenido %}
+
+{% if aviso %}
+  <p class="caja aviso">{{ aviso }}</p>
+{% endif %}
+
+<form class="caja" method="get" action="{{ url_for('entrega.pagina_repartidor') }}">
+  <label for="repartidor_id">Repartidor:</label>
+  <input type="text" id="repartidor_id" name="repartidor_id" value="{{ repartidor_id }}">
+  <button type="submit">Cambiar</button>
+</form>
+
+<h2>Listos para entrega</h2>
+{% if not disponibles %}
+  <p class="caja gris">No hay pedidos listos por ahora.</p>
+{% endif %}
+{% for p in disponibles %}
+  {{ tarjeta(p, "tomar", "Tomar pedido") }}
+{% endfor %}
+
+<h2>Mis entregas en camino</h2>
+{% if not mias %}
+  <p class="caja gris">No tienes entregas en camino.</p>
+{% endif %}
+{% for p in mias %}
+  {{ tarjeta(p, "entregado", "Marcar entregado") }}
+{% endfor %}
+
+{% endblock %}
