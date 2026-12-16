@@ -1,0 +1,88 @@
+/* Estilos minimos: legible y ordenado, sin adornos. */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #222;
+  background: #f4f4f4;
+  margin: 0;
+}
+
+header {
+  background: #c0392b;
+  color: #fff;
+  padding: 12px 20px;
+}
+header .gris { color: #f3d3cf; margin-left: 10px; font-size: 13px; }
+
+main { max-width: 700px; margin: 0 auto; padding: 20px; }
+
+h1 { font-size: 20px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+
+.caja {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+
+.gris { color: #777; }
+.chico { font-size: 13px; }
+
+/* Tabla de datos del pedido */
+.datos { border-collapse: collapse; margin: 12px 0; }
+.datos th {
+  text-align: left;
+  font-weight: normal;
+  color: #777;
+  padding: 4px 16px 4px 0;
+  vertical-align: top;
+}
+.datos td { padding: 4px 0; }
+
+/* HU-02: linea de tiempo de 4 estados */
+.linea { list-style: none; display: flex; padding: 0; margin: 16px 0; }
+.linea li {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  border-top: 3px solid #ddd;
+  padding-top: 6px;
+}
+.linea li.hecho { color: #222; border-top-color: #27ae60; }
+.linea li.ahora { color: #c0392b; font-weight: bold; border-top-color: #c0392b; }
+
+/* HU-04: pedidos del repartidor */
+.cobro {
+  background: #fff8e1;
+  border: 1px solid #e0c060;
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+.acciones { margin-top: 10px; }
+.acciones a, .acciones button {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  margin-right: 6px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  background: #fafafa;
+  color: #222;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+.acciones button { background: #c0392b; border-color: #c0392b; color: #fff; }
+form.enlinea { display: inline; }
+
+.aviso { background: #fdf0ef; border-color: #e0a9a2; }
+form label { margin-right: 6px; }
+form input[type=text] { padding: 5px; border: 1px solid #bbb; border-radius: 3px; }
+form button { font-family: inherit; font-size: 14px; padding: 5px 12px;
+              border: 1px solid #c0392b; border-radius: 3px;
+              background: #c0392b; color: #fff; cursor: pointer; }

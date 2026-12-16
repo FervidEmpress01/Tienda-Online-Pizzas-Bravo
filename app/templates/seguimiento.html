@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Tu pedido {{ vista.pedido_id }}{% endblock %}
+{% block modulo %}HU-02 · Seguimiento{% endblock %}
+
+{# CA2: la pagina se recarga sola. El criterio pide menos de 10 segundos. #}
+{% block recarga %}<meta http-equiv="refresh" content="{{ segundos_recarga }}">{% endblock %}
+
+{% block contenido %}
+<div class="caja">
+  <h1>Tu pedido {{ vista.pedido_id }}</h1>
+  <p class="gris">{{ pedido.descripcion }}</p>
+
+  <table class="datos">
+    <tr>
+      <th>Estado</th>
+      <td><strong>{{ vista.etiqueta_estado }}</strong></td>
+    </tr>
+    <tr>
+      <th>Llega aprox.</th>
+      {# CA3: hora estimada, recalculada por el servidor en cada recarga #}
+      <td>
+        {% if vista.entregado %}
+          Entregado
+        {% else %}
+          <strong>{{ vista.eta_legible }}</strong>
+          <span class="gris">(faltan ~{{ vista.minutos_restantes }} min)</span>
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+
+  {# CA1: linea de tiempo con los 4 estados principales #}
+  <ol class="linea">
+    {% for hito in vista.linea_tiempo %}
+      <li class="{% if hito.completado %}hecho{% endif %}
+                 {% if hito.actual %}ahora{% endif %}">
+        {{ hito.nombre }}
+      </li>
+    {% endfor %}
+  </ol>
+
+  <p class="gris chico">
+    Esta pagina se actualiza sola cada {{ segundos_recarga }} segundos.
+  </p>
+</div>
+{% endblock %}
