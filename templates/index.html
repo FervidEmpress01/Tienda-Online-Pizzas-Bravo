@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arma tu Pizza · Tienda Online de Pizzas (HU-01)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-content">
+      <div>
+        <span class="badge">HU-01 · Personalización de Pizza</span>
+        <h1>Arma tu Pizza a tu Gusto</h1>
+        <p class="subtitle">
+          Elige el tamaño, el tipo de masa y tus ingredientes adicionales favoritos.
+          Visualiza el precio total en tiempo real antes de añadir al carrito.
+        </p>
+      </div>
+      <div class="tdd-pill" title="Fase actual de desarrollo TDD">
+        <span class="dot-red"></span>
+        TDD · Fase RED
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="builder-column" aria-label="Configurador de pizza">
+      <form id="pizza-form" novalidate>
+        <!-- Paso 1: Tamaño -->
+        <article class="card">
+          <div class="card-header">
+            <span class="step-number">1</span>
+            <div>
+              <h2>Elige el tamaño <span class="required">*</span></h2>
+              <p class="hint">Obligatorio · Personal, Mediana o Familiar</p>
+            </div>
+          </div>
+
+          {% if tamanos %}
+          <div class="options-grid" id="grupo-tamanos" role="radiogroup" aria-label="Tamaños de pizza">
+            {% for nombre, precio in tamanos.items() %}
+            <label class="option-card">
+              <input type="radio" name="tamano" value="{{ nombre }}" data-precio="{{ precio }}" />
+              <span class="option-title">{{ nombre }}</span>
+              <span class="option-price">${{ "%.2f"|format(precio) }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state" id="grupo-tamanos">
+            Catálogo de tamaños pendiente de implementación (TDD RED).
+          </div>
+          {% endif %}
+        </article>
+
+        <!-- Paso 2: Tipo de masa -->
+        <article class="card">
+          <div class="card-header">
+            <span class="step-number">2</span>
+            <div>
+              <h2>Elige el tipo de masa <span class="required">*</span></h2>
+              <p class="hint">Obligatorio · Tradicional o Delgada</p>
+            </div>
+          </div>
+
+          {% if masas %}
+          <div class="options-grid" id="grupo-masas" role="radiogroup" aria-label="Tipos de masa">
+            {% for nombre, precio in masas.items() %}
+            <label class="option-card">
+              <input type="radio" name="masa" value="{{ nombre }}" data-precio="{{ precio }}" />
+              <span class="option-title">{{ nombre }}</span>
+              <span class="option-price">
+                {% if precio > 0 %}+${{ "%.2f"|format(precio) }}{% else %}Incluida{% endif %}
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state" id="grupo-masas">
+            Catálogo de masas pendiente de implementación (TDD RED).
+          </div>
+          {% endif %}
+        </article>
+
+        <!-- Paso 3: Ingredientes adicionales -->
+        <article class="card">
+          <div class="card-header">
+            <span class="step-number">3</span>
+            <div>
+              <h2>Ingredientes adicionales</h2>
+              <p class="hint">Opcional · El precio se actualiza automáticamente al agregar o quitar</p>
+            </div>
+          </div>
+
+          {% if ingredientes %}
+          <div class="options-grid" id="grupo-ingredientes" role="group" aria-label="Ingredientes adicionales">
+            {% for nombre, precio in ingredientes.items() %}
+            <label class="option-card">
+              <input type="checkbox" name="ingredientes" value="{{ nombre }}" data-precio="{{ precio }}" />
+              <span class="option-title">{{ nombre }}</span>
+              <span class="option-price">+${{ "%.2f"|format(precio) }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state" id="grupo-ingredientes">
+            Catálogo de ingredientes extra pendiente de implementación (TDD RED).
+          </div>
+          {% endif %}
+        </article>
+      </form>
+    </section>
+
+    <aside class="summary-column" aria-label="Resumen de tu pizza y carrito">
+      <div class="card sticky-card">
+        <h2>Tu Pizza</h2>
+
+        <dl class="summary-list">
+          <div class="summary-row">
+            <dt>Tamaño</dt>
+            <dd id="resumen-tamano">Sin seleccionar</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Masa</dt>
+            <dd id="resumen-masa">Sin seleccionar</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Ingredientes extra</dt>
+            <dd id="resumen-ingredientes">Ninguno</dd>
+          </div>
+        </dl>
+
+        <div class="price-box">
+          <span>Precio total</span>
+          <strong id="precio-total">$0.00</strong>
+        </div>
+
+        <div id="mensaje-validacion" class="alert hidden" role="alert"></div>
+
+        <button type="submit" form="pizza-form" id="btn-agregar-carrito" class="btn-primary">
+          Añadir al carrito
+        </button>
+
+        <hr class="divider" />
+
+        <div class="cart-section">
+          <div class="cart-header">
+            <h3>Carrito</h3>
+            <span id="carrito-contador" class="cart-count">{{ carrito|length }}</span>
+          </div>
+          <ul id="lista-carrito" class="cart-list">
+            {% if carrito %}
+              {% for item in carrito %}
+              <li class="cart-item">
+                <div>
+                  <strong>Pizza {{ item.tamano }} · Masa {{ item.masa }}</strong>
+                  <small>
+                    {% if item.ingredientes %}
+                      Extras: {{ item.ingredientes|join(", ") }}
+                    {% else %}
+                      Sin ingredientes extra
+                    {% endif %}
+                  </small>
+                </div>
+                <span>${{ "%.2f"|format(item.precio_total) }}</span>
+              </li>
+              {% endfor %}
+            {% else %}
+              <li class="cart-empty">Aún no has añadido pizzas al carrito.</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
