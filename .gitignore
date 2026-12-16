@@ -1,8 +1,32 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-venv/
+*.egg-info/
 .pytest_cache/
-.env
+.coverage
+htmlcov/
+
+# Editores / SO
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
 .DS_Store
+
+# Secretos y configuración local
+.env
+*.local
+instance/
+
+# Configuracion local de editores/herramientas
+.claude/
+
+# Evidencia local de las corridas de pruebas
+docs/
